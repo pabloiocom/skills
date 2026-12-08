@@ -1,6 +1,6 @@
 ---
 name: stop-patching
-description: Recognizes when iterative AI bug-fixing has crossed into overfitted spaghetti and runs a disciplined delete-and-rewrite workflow: capture the behavior contract in tests first, strip out the tangled subtree, re-implement cleanly from scratch, and prove parity with fewer lines. Trigger when a bug takes more than 2-3 patch attempts, when a file accumulates boolean escape hatches and duplicate helpers, or when the user asks to throw away a messy attempt and rewrite cleanly.
+description: Recognizes when iterative AI bug-fixing has crossed into overfitted spaghetti and runs a disciplined delete-and-rewrite workflow: freeze the behavior contract in tests, strip out the tangled subtree, re-implement cleanly, and prove parity with fewer lines. Trigger after 3 failed patch attempts or when asked to rewrite messy code cleanly.
 ---
 
 # Stop Patching

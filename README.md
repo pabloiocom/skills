@@ -27,7 +27,7 @@ Or copy any `skills/<name>/` folder directly into your agent's skills directory:
 - **Antigravity:** `~/.gemini/antigravity/skills/<skill-name>/SKILL.md`
 - **Cursor:** `.cursor/skills/<skill-name>/SKILL.md`
 
-## Skills (8)
+## Skills (9)
 
 ### Planning & Execution
 
@@ -44,6 +44,7 @@ Or copy any `skills/<name>/` folder directly into your agent's skills directory:
 | **`no-fake-success`** | "Silent fake success" (swallowed catches, hardcoded mock fallbacks, weakened tests, `unknown` coerced to `0`). Includes automated diff-scan commands and adversarial proof checks. | [`skills/no-fake-success/SKILL.md`](skills/no-fake-success/SKILL.md) |
 | **`stop-patching`** | Iterative AI-patch spaghetti. Defines the 3-strike rewrite threshold, freezes behavior in tests first, deletes the tangled subtree, and rewrites cleanly with smaller diffs. | [`skills/stop-patching/SKILL.md`](skills/stop-patching/SKILL.md) |
 | **`pre-publish-audit`** | Accidental public leaks and bad licenses. Runs 5 executable gates (secrets, PII/git authors, XSS/injection sinks, license vs. monetization, fresh-clone proof) before publishing. | [`skills/pre-publish-audit/SKILL.md`](skills/pre-publish-audit/SKILL.md) |
+| **`audit-skills`** | Bloated or conflicting skill folders. Audits installed `SKILL.md` files for always-on token tax, overlapping triggers, fluff, broken paths/CLIs, and PII, outputting a KEEP/TIGHTEN/MERGE/DELETE table. | [`skills/audit-skills/SKILL.md`](skills/audit-skills/SKILL.md) |
 
 ### Writing & Design Craft
 
