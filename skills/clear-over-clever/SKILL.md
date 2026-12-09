@@ -31,7 +31,7 @@ Remove or rewrite every instance of these patterns:
 
 ## Automated Slop Check
 
-Before shipping a README, landing page, or doc, run this quick scan on the file:
+Before shipping a README, landing page, or doc, run the bundled script (`scripts/slop-check.sh README.md`) or run this quick scan on the file:
 
 ```bash
 grep -inE "(in today'?s|not just |it'?s not |—|unlock|elevate|empower|leverage|delve|seamless|supercharge|game-chang|blazingly|effortless|worth noting|at its core|furthermore|moreover)" README.md

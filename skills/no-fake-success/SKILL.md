@@ -22,7 +22,7 @@ Audit every diff for these six patterns before claiming a task is done:
 
 ## Automated Diff Scan
 
-Run these checks against your modified files (or `git diff`) before reporting completion:
+Run the bundled script (`scripts/diff-scan.sh`, supporting `--staged` or `--base <ref>`) or execute the three checks directly against your modified files before reporting completion:
 
 ```bash
 # 1. Empty or suspicious catch blocks (JS/TS/Python/Swift/Go)
