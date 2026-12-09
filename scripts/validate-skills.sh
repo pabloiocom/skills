@@ -60,7 +60,7 @@ if [[ "$count" -eq 0 ]]; then
 fi
 
 # Secret and private-path hygiene check (excluding deliberate regex patterns in pre-publish-audit)
-if grep -rnE '(ghp_[A-Za-z0-9]{20,}|gho_[A-Za-z0-9]{20,}|sk_live_[A-Za-z0-9]{10,}|BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY|/Users/[a-zA-Z0-9._-]+/)' skills/ README.md; then
+if grep -rnE '(ghp_[A-Za-z0-9]{20,}|gho_[A-Za-z0-9]{20,}|sk_live_[A-Za-z0-9]{10,}|BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY|/Users/[a-zA-Z0-9._-]+/)' skills/ README.md AGENTS.md tests/; then
     echo "FAIL: Potential secret or hardcoded local user path detected" >&2
     errors=$((errors + 1))
 fi

@@ -16,3 +16,6 @@ jobs:
 
       - name: Run skill validation suite
         run: ./scripts/validate-skills.sh
+
+      - name: Run script unit tests
+        run: python3 -m unittest discover -s tests -v

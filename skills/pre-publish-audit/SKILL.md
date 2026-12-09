@@ -5,7 +5,7 @@ description: Runs a 5-gate security, privacy, licensing, and clean-clone audit b
 
 # Pre-Publish Audit
 
-Once a commit is pushed publicly, scrapers archive it within minutes. Deleting a secret or changing a permissive license in commit #2 does not undo commit #1. Run all five gates before publishing any repository or static site.
+Once a commit is pushed publicly, scrapers archive it within minutes. Deleting a secret or changing a permissive license in commit #2 does not undo commit #1. Run all five gates before publishing any repository or static site (you can run Gates 1–4 automatically with `scripts/audit-repo.sh --repo <path>`).
 
 ## Gate 1: Secrets & Credentials (Working Tree + Full Git History)
 

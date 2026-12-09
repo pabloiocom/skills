@@ -23,7 +23,7 @@ Also inspect root instruction files (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.cu
 
 ## 2. Measure the Always-On Context Tax
 
-Every installed skill's YAML frontmatter (`name` + `description`) is injected into the agent's prompt on **every turn**, even when unused. Measure both always-on frontmatter cost and on-demand body cost:
+Every installed skill's YAML frontmatter (`name` + `description`) is injected into the agent's prompt on **every turn**, even when unused. Run the bundled scanner (`python3 scripts/token-budget.py --strict <skills-dir>`) or measure both always-on frontmatter cost and on-demand body cost directly:
 
 ```bash
 python3 - <<'PY'
