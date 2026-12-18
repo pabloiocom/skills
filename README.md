@@ -10,7 +10,7 @@ Built by [pabloio](https://pabloio.com).
 
 ```mermaid
 flowchart LR
-    A["1. Frame<br/>deepen-task"] --> B["2. Build<br/>boil-the-ocean<br/>stop-patching<br/>design-taste<br/>clear-over-clever"]
+    A["1. Frame<br/>deepen-task"] --> B["2. Build<br/>boil-the-ocean<br/>ambition-bar<br/>stop-patching<br/>design-taste<br/>clear-over-clever"]
     B --> C["3. Verify<br/>no-fake-success<br/>diff-scan.sh"]
     C --> D["4. Ship<br/>pre-publish-audit<br/>audit-repo.sh"]
     D --> E["5. Maintain<br/>compact-safe-handoff<br/>audit-skills"]
@@ -48,7 +48,7 @@ The skills work standalone, and [`AGENTS.md`](AGENTS.md) wires them into a singl
 - **Codex, Cursor, Antigravity:** read `AGENTS.md` from the repo root automatically.
 - **Claude Code:** add a `CLAUDE.md` at the repo root containing `@AGENTS.md`.
 
-## Skills (9)
+## Skills (10)
 
 ### Frame & Maintain Context
 
@@ -56,6 +56,7 @@ The skills work standalone, and [`AGENTS.md`](AGENTS.md) wires them into a singl
 |---|---|---|---|
 | **`deepen-task`** | Under-specified prompts. Answers 4 expert questions (hidden constraints, rawest primary material, exact tools, external proof) and rewrites the prompt deeper without inflating scope. | | [`skills/deepen-task/SKILL.md`](skills/deepen-task/SKILL.md) |
 | **`boil-the-ocean`** | Half-measures and deferred plans. Ships the complete, verified fix end-to-end with clear scope and irreversible-action safety gates. | | [`skills/boil-the-ocean/SKILL.md`](skills/boil-the-ocean/SKILL.md) |
+| **`ambition-bar`** | Merely compliant, generic outputs on flagship work. Sets a world-class quality bar, challenges weak assumptions, transmits the standard to subagents, and enforces a 5-question pre-delivery second-iteration pass. | | [`skills/ambition-bar/SKILL.md`](skills/ambition-bar/SKILL.md) |
 | **`compact-safe-handoff`** | Context rot ("compaction tax"). Preserves rejected approaches, non-obvious invariants, exact `file:line` anchors, and verification state before `/compact` or session exit. | | [`skills/compact-safe-handoff/SKILL.md`](skills/compact-safe-handoff/SKILL.md) |
 | **`audit-skills`** | Bloated or conflicting skill folders. Audits installed `SKILL.md` files for always-on token tax, overlapping triggers, fluff, broken paths/CLIs, and PII, outputting a KEEP/TIGHTEN/MERGE/DELETE table. | [`token-budget.py`](skills/audit-skills/scripts/token-budget.py) | [`skills/audit-skills/SKILL.md`](skills/audit-skills/SKILL.md) |
 
@@ -78,7 +79,7 @@ The skills work standalone, and [`AGENTS.md`](AGENTS.md) wires them into a singl
 
 ```text
 AGENTS.md                                      drop-in workflow template
-skills/<name>/SKILL.md                         9 standalone skills
+skills/<name>/SKILL.md                         10 standalone skills
 skills/no-fake-success/scripts/diff-scan.sh    git diff fake-success scanner
 skills/clear-over-clever/scripts/slop-check.sh prose slop scanner
 skills/pre-publish-audit/scripts/audit-repo.sh pre-publish leak and sink scanner
