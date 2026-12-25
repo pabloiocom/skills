@@ -1,6 +1,6 @@
 ---
 name: compact-safe-handoff
-description: Eliminates context rot ("compaction tax") across long coding-agent sessions by producing a structured, high-signal handoff preserving rejected approaches, non-obvious invariants, exact file-and-line anchors, and live verification commands. Trigger before running /compact, before ending a multi-hour session, when handing off work to a new agent or subagent, or when an agent starts re-introducing patterns you already rejected.
+description: "Eliminates context rot ('compaction tax') across long coding-agent sessions by producing a structured handoff preserving rejected approaches, non-obvious invariants, exact file:line anchors, and live verification commands. Trigger before /compact, when wrapping up or checkpointing a long session, when handing off work to another agent, or when an agent re-introduces rejected patterns."
 ---
 
 # Compact-Safe Handoff
@@ -21,7 +21,7 @@ Standard summaries capture recent edits. They drop four load-bearing facts:
 Before `/compact`, session exit, or subagent delegation, produce this exact block (keep it under 40 lines; link paths and line numbers instead of pasting file contents):
 
 ```markdown
-## Session Handoff — <task / branch>
+## Session Handoff: <task / branch>
 
 ### Goal & Current State
 - Goal: <one sentence>
@@ -29,10 +29,10 @@ Before `/compact`, session exit, or subagent delegation, produce this exact bloc
 - Remaining: <ordered next steps, starting with the immediate next action>
 
 ### Non-Obvious Invariants (DO NOT BREAK)
-- `<path>:<line>` — <why this code must stay this way>
+- `<path>:<line>`: <why this code must stay this way>
 
 ### Rejected Approaches (DO NOT RETRY)
-- `<approach>` — failed because `<concrete error, constraint, or measurement>`
+- `<approach>`: failed because `<concrete error, constraint, or measurement>`
 
 ### Verification Status
 - Verified after last edit: `<exact command>` → `<exact result>`

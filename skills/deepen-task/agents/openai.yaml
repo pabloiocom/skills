@@ -1,0 +1,7 @@
+interface:
+  display_name: "Deepen Task"
+  short_description: "Sharpen an ambiguous brief from primary sources first"
+  default_prompt: "Use $deepen-task to answer the 4 expert questions and rewrite my prompt deeper without expanding scope."
+
+policy:
+  allow_implicit_invocation: true

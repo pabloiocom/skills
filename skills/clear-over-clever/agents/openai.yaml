@@ -1,0 +1,7 @@
+interface:
+  display_name: "Clear Over Clever"
+  short_description: "Strip AI prose tics, buzzwords, and em-dash pivots"
+  default_prompt: "Use $clear-over-clever to rewrite this copy in direct, literal prose and pass slop-check."
+
+policy:
+  allow_implicit_invocation: true

@@ -11,11 +11,16 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout full history
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
-      - name: Run skill validation suite
+      - name: Run skill, manifest, prose, and security validation suite
         run: ./scripts/validate-skills.sh
 
-      - name: Run script unit tests
+      - name: Run script and hook unit tests
         run: python3 -m unittest discover -s tests -v
+
+      - name: Run trigger-collision and seeded-trap eval harness
+        run: python3 evals/run_evals.py

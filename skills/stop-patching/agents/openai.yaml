@@ -1,0 +1,7 @@
+interface:
+  display_name: "Stop Patching"
+  short_description: "Freeze tests, delete over-patched code, and rewrite cleanly"
+  default_prompt: "Use $stop-patching to lock behavior in tests, delete this tangled subtree, and re-implement cleanly."
+
+policy:
+  allow_implicit_invocation: true

@@ -1,6 +1,6 @@
 ---
 name: design-taste
-description: House-style-free design discipline for UI, landing pages, dashboards, and visual artifacts. Enforces five pre-design questions before writing code, a numbered failure catalog (F1-F12) for objective critique, and a mandatory render-and-inspect verification loop at real desktop and mobile viewports. Trigger before designing or critiquing a website, app UI, dashboard, slide deck, or visual component.
+description: House-style-free UI design and viewport-verification discipline for websites, apps, and dashboards. Enforces five pre-design questions, the F1-F12 failure catalog, and live render inspection at 1280x800 desktop and 390x844 mobile viewports. Trigger when creating, redesigning, or viewport-verifying visual interfaces; skip for backend-only work.
 ---
 
 # Design Taste

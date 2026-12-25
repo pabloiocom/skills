@@ -1,0 +1,7 @@
+interface:
+  display_name: "Ambition Bar"
+  short_description: "World-class craft standard and pre-delivery iteration pass"
+  default_prompt: "Use $ambition-bar to push this build past literal compliance and run a second-iteration audit."
+
+policy:
+  allow_implicit_invocation: true

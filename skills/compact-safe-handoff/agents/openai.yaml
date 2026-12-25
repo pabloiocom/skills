@@ -1,0 +1,7 @@
+interface:
+  display_name: "Compact-Safe Handoff"
+  short_description: "Preserve dead ends and file:line invariants before /compact"
+  default_prompt: "Use $compact-safe-handoff to write a <40-line session handoff preserving invariants and rejected approaches."
+
+policy:
+  allow_implicit_invocation: true

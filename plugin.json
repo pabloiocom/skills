@@ -1,0 +1,17 @@
+{
+  "name": "pabloio-skills",
+  "displayName": "pabloio Agent Skills",
+  "version": "1.1.0",
+  "description": "Operational Agent Skills, blind read-only diff verifier, and deterministic Stop/PreToolUse verification hooks for shipping reliable software.",
+  "author": {
+    "name": "pabloio",
+    "url": "https://pabloio.com"
+  },
+  "homepage": "https://pabloio.com",
+  "repository": "https://github.com/pabloiocom/skills",
+  "suggestedPrompts": [
+    "Deepen this task from primary sources before writing code",
+    "Run a blind no-fake-success verification pass on my current git diff",
+    "Audit this repository across all 5 pre-publish gates before making it public"
+  ]
+}

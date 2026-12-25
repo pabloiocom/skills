@@ -1,0 +1,7 @@
+interface:
+  display_name: "Pre-Publish Audit"
+  short_description: "Run 5 security, PII, license, and clean-clone release gates"
+  default_prompt: "Use $pre-publish-audit to scan working tree and git history across all 5 gates before publishing."
+
+policy:
+  allow_implicit_invocation: true

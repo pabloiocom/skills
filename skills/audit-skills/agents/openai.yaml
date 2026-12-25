@@ -1,0 +1,7 @@
+interface:
+  display_name: "Audit Skills"
+  short_description: "Audit SKILL.md token tax, collisions, and broken paths"
+  default_prompt: "Use $audit-skills to measure per-runtime token overhead and output a KEEP/TIGHTEN/MERGE/DELETE report."
+
+policy:
+  allow_implicit_invocation: true

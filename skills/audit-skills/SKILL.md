@@ -1,6 +1,6 @@
 ---
 name: audit-skills
-description: Audits Agent Skills (SKILL.md) across workspace and global directories for always-on context bloat, overlapping or conflicting triggers, generic fluff, broken file or CLI references, and PII/secret leaks. Outputs a KEEP, TIGHTEN, MERGE, or DELETE report with token savings before touching any file. Trigger when asked to audit or clean up skills.
+description: "Audits Agent Skills (SKILL.md) across workspace, plugin, and global directories for always-on context bloat, overlapping or conflicting triggers, generic fluff, broken file or CLI references, and PII/secret leaks. Outputs a KEEP, TIGHTEN, MERGE, or DELETE report with token savings before touching files. Trigger when asked to audit, deduplicate, or prune installed SKILL.md directories."
 ---
 
 # Audit Skills
@@ -14,44 +14,24 @@ This skill runs a disciplined, read-only audit across any skills directory struc
 Scan the requested folder (or standard agent skill locations when doing a full machine/workspace audit):
 
 ```bash
-# Find every SKILL.md across workspace and common global skill directories
-find . ~/.claude/skills ~/.codex/skills ~/.gemini/config/skills ~/.cursor/skills \
-  -maxdepth 4 -name "SKILL.md" 2>/dev/null | sort -u
+# Find every SKILL.md across workspace, plugin, and global skill directories
+find . .agents/skills ~/.agents/skills ~/.claude/skills ~/.codex/skills \
+  ~/.gemini/config/skills ~/.gemini/config/plugins ~/.cursor/skills \
+  -maxdepth 5 -name "SKILL.md" 2>/dev/null | sort -u
 ```
 
 Also inspect root instruction files (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.cursorrules`) so you catch skills that duplicate rules already loaded on every turn.
 
 ## 2. Measure the Always-On Context Tax
 
-Every installed skill's YAML frontmatter (`name` + `description`) is injected into the agent's prompt on **every turn**, even when unused. Run the bundled scanner (`python3 scripts/token-budget.py --strict <skills-dir>`) or measure both always-on frontmatter cost and on-demand body cost directly:
+Every installed skill's YAML frontmatter (`name` + `description`) is injected into the agent's prompt on **every turn**, unless marked explicit-only (`allow_implicit_invocation: false` in Codex `agents/openai.yaml`). Run `<skill-dir>/scripts/token-budget.py` (resolving `<skill-dir>` to the directory containing this `SKILL.md`):
 
 ```bash
-python3 - <<'PY'
-import glob, os, re
+# Per-runtime machine audit (deduplicates symlinks via realpath; groups Claude, Codex, Antigravity, Cursor)
+python3 <skill-dir>/scripts/token-budget.py
 
-paths = sorted(set(
-    glob.glob("skills/*/SKILL.md")
-    + glob.glob(".claude/skills/*/SKILL.md")
-    + glob.glob(os.path.expanduser("~/.claude/skills/*/SKILL.md"))
-    + glob.glob(os.path.expanduser("~/.codex/skills/*/SKILL.md"))
-    + glob.glob(os.path.expanduser("~/.gemini/config/skills/*/SKILL.md"))
-))
-
-total_fm_chars = 0
-print(f"{'SKILL':28s} | {'FM_TOK':>6s} | {'BODY_TOK':>8s} | PATH")
-print("-" * 80)
-for p in paths:
-    text = open(p, "r", errors="ignore").read()
-    m = re.match(r"^---\n(.*?)\n---\n?(.*)$", text, re.S)
-    fm, body = (m.group(1), m.group(2)) if m else ("", text)
-    fm_tok = max(1, len(fm) // 4)
-    body_tok = max(1, len(body) // 4)
-    total_fm_chars += len(fm)
-    name = os.path.basename(os.path.dirname(p))
-    print(f"{name:28s} | {fm_tok:6d} | {body_tok:8d} | {p}")
-print("-" * 80)
-print(f"Estimated always-on frontmatter overhead: ~{total_fm_chars // 4} tokens across {len(paths)} skills")
-PY
+# Strict CI audit on a specific skills folder or JSON output
+python3 <skill-dir>/scripts/token-budget.py --strict <skills-dir>
 ```
 
 Flag any skill whose:

@@ -1,0 +1,7 @@
+interface:
+  display_name: "Design Taste"
+  short_description: "House-style-free UI design, F1-F12 review, and render checks"
+  default_prompt: "Use $design-taste to answer the 5 pre-design questions and verify desktop and mobile viewports."
+
+policy:
+  allow_implicit_invocation: true

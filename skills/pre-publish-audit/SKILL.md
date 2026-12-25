@@ -1,11 +1,11 @@
 ---
 name: pre-publish-audit
-description: Runs a 5-gate security, privacy, licensing, and clean-clone audit before publishing any repository, package, or website to the public internet. Catches leaked secrets, personal paths, git author leaks, XSS/injection sinks, and irreversible license mistakes before commit #1 goes public. Trigger before making a private repo public, before the first push to a public GitHub repo, or before deploying a public website.
+description: "Runs a 5-gate security, privacy, licensing, and clean-clone audit before exposing any repository, package, or site publicly. Catches leaked secrets, personal paths in git history, author leaks, XSS/injection sinks, and irreversible license mistakes. Trigger before making a private repo public, pushing commit #1 to a public repo, or deploying a site publicly for the first time."
 ---
 
 # Pre-Publish Audit
 
-Once a commit is pushed publicly, scrapers archive it within minutes. Deleting a secret or changing a permissive license in commit #2 does not undo commit #1. Run all five gates before publishing any repository or static site (you can run Gates 1–4 automatically with `scripts/audit-repo.sh --repo <path>`).
+Once a commit is pushed publicly, scrapers archive it within minutes. Deleting a secret or changing a permissive license in commit #2 does not undo commit #1. Run all five gates before publishing any repository or static site (run Gates 1-4 across both `HEAD` and full binary/text git history with `<skill-dir>/scripts/audit-repo.sh --strict --repo <path>`, resolving `<skill-dir>` to this `SKILL.md`'s folder).
 
 ## Gate 1: Secrets & Credentials (Working Tree + Full Git History)
 
@@ -64,7 +64,7 @@ Before pushing commit #1, answer one adversarial question:
 
 > *"If a stranger clones this repo tonight, compiles it, and sells it under another name tomorrow, is that acceptable?"*
 
-- **Yes (maximizing adoption/stars — skills, libraries, CLIs):** `MIT` or `Apache-2.0`.
+- **Yes (maximizing adoption and stars, such as skills, libraries, CLIs):** `MIT` or `Apache-2.0`.
 - **No (free inspectable source + you plan to sell signed binaries, App Store builds, or Pro versions):** `GPL-3.0-only` (copyleft blocks proprietary App Store clones while you retain copyright to dual-license your own builds) or `AGPL-3.0-only` for networked services.
 - **No redistribution at all:** Proprietary / source-visible `All Rights Reserved` license.
 

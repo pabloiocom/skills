@@ -1,6 +1,6 @@
 ---
 name: boil-the-ocean
-description: Execution discipline for shipping complete, tested, end-to-end fixes instead of half-measures, workarounds, or deferred plans. Trigger when the user asks to boil the ocean, wants full end-to-end ownership of a task, or wants the permanent verified solution shipped rather than an outline or partial patch.
+description: "Execution discipline for shipping complete, tested, end-to-end fixes, features, and optimizations instead of partial patches, workarounds, or deferred plans. Trigger on multi-step bug fixes, feature builds, and optimizations requiring verified completion; skip for typos and read-only questions. Use deepen-task for vague briefs, stop-patching after 2-3 failed patches, and ambition-bar for flagship craft."
 ---
 
 # Boil the Ocean
@@ -19,6 +19,6 @@ The marginal cost of completeness is near zero with AI. Think hard first, then a
 
 Completeness applies to depth on the requested task, not unasked scope expansion:
 
-- **Stay inside the requested scope.** Do not invent unrelated features, refactor untouched modules, or generate standalone report files nobody asked for.
+- **Stay inside the requested scope.** Do not invent unrelated features, refactor untouched modules, or generate standalone report files nobody asked for. Use `deepen-task` first if the prompt is ambiguous, or `ambition-bar` when the user opts into open-ended flagship work beyond the literal brief.
 - **Ask before irreversible external actions.** Always get explicit user confirmation before spending money, publishing publicly, changing DNS/domains, modifying auth/access rules, or deleting production data.
 - **Act on two-way doors.** For local edits, builds, tests, refactors, and reversible verification steps, execute directly without asking permission at every step.

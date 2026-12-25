@@ -1,0 +1,202 @@
+{
+  "version": "1.0.0",
+  "description": "Trigger precision, hard-negative silence, and near-neighbor collision benchmark for pabloiocom/skills.",
+  "cases": [
+    {
+      "id": "pos-deepen-1",
+      "category": "positive",
+      "prompt": "Before executing, sharpen this rough prompt from primary sources without making the scope bigger: migrate our auth tokens.",
+      "expected_any": ["deepen-task"],
+      "forbidden": ["stop-patching", "pre-publish-audit", "audit-skills"]
+    },
+    {
+      "id": "pos-deepen-2",
+      "category": "positive",
+      "prompt": "Plan how a top expert would approach putting our CLI on Homebrew, name the rawest primary material and external proof, and rewrite my brief.",
+      "expected_any": ["deepen-task"],
+      "forbidden": ["stop-patching", "compact-safe-handoff"]
+    },
+    {
+      "id": "pos-boil-1",
+      "category": "positive",
+      "prompt": "Fix the timezone off-by-one bug in invoice_due_date, add tests, and ship the complete verified fix end-to-end with no partial workarounds.",
+      "expected_any": ["boil-the-ocean", "no-fake-success"],
+      "forbidden": ["ambition-bar", "deepen-task", "pre-publish-audit"]
+    },
+    {
+      "id": "pos-boil-2",
+      "category": "positive",
+      "prompt": "Take full end-to-end ownership of wiring the webhook retry queue; do not hand me a deferred plan or half-measure.",
+      "expected_any": ["boil-the-ocean"],
+      "forbidden": ["stop-patching", "audit-skills"]
+    },
+    {
+      "id": "pos-ambition-1",
+      "category": "positive",
+      "prompt": "Push past the literal brief on this flagship product architecture: set a maximum ambition craft bar, challenge weak assumptions, and run a second-iteration audit before delivering.",
+      "expected_any": ["ambition-bar"],
+      "forbidden": ["stop-patching", "audit-skills"]
+    },
+    {
+      "id": "pos-ambition-2",
+      "category": "positive",
+      "prompt": "We are designing our signature interactive explainer from scratch; aim for world-class flagship quality rather than safe literal compliance.",
+      "expected_any": ["ambition-bar", "design-taste"],
+      "forbidden": ["stop-patching", "pre-publish-audit"]
+    },
+    {
+      "id": "pos-handoff-1",
+      "category": "positive",
+      "prompt": "Context is almost full after 3 hours of debugging; write a structured handoff with rejected approaches and file:line invariants before I run /compact.",
+      "expected_any": ["compact-safe-handoff"],
+      "forbidden": ["audit-skills", "pre-publish-audit"]
+    },
+    {
+      "id": "pos-handoff-2",
+      "category": "positive",
+      "prompt": "We are ending this session and handing the branch to another agent tomorrow; preserve every dead end we tried and exact verification status.",
+      "expected_any": ["compact-safe-handoff"],
+      "forbidden": ["audit-skills", "design-taste"]
+    },
+    {
+      "id": "pos-audit-skills-1",
+      "category": "positive",
+      "prompt": "Audit all my installed SKILL.md folders across ~/.claude, ~/.codex, and ~/.gemini for always-on context bloat, overlapping triggers, and dead script paths.",
+      "expected_any": ["audit-skills"],
+      "forbidden": ["compact-safe-handoff", "pre-publish-audit"]
+    },
+    {
+      "id": "pos-audit-skills-2",
+      "category": "positive",
+      "prompt": "Clean up my agent skills directory and give me a KEEP, TIGHTEN, MERGE, or DELETE token budget table before changing files.",
+      "expected_any": ["audit-skills"],
+      "forbidden": ["stop-patching", "boil-the-ocean"]
+    },
+    {
+      "id": "pos-nofake-1",
+      "category": "positive",
+      "prompt": "The dashboard reports $0 revenue whenever the Stripe API times out and CI still passes; audit the PR diff for swallowed exceptions, mock fallbacks, and unknown coerced to zero.",
+      "expected_any": ["no-fake-success"],
+      "forbidden": ["design-taste", "clear-over-clever"]
+    },
+    {
+      "id": "pos-nofake-2",
+      "category": "positive",
+      "prompt": "Before finishing this implementation, scan the diff to ensure no weakened test assertions, empty catch blocks, or unverified green claims slipped in.",
+      "expected_any": ["no-fake-success"],
+      "forbidden": ["deepen-task", "ambition-bar"]
+    },
+    {
+      "id": "pos-stop-patching-1",
+      "category": "positive",
+      "prompt": "We failed 3 patch attempts on the cursor sync bug, added skipNextEvent and isManualRetry booleans, and fixing paste broke undo. Freeze tests, delete the subtree, and rewrite cleanly.",
+      "expected_any": ["stop-patching"],
+      "forbidden": ["ambition-bar", "deepen-task"]
+    },
+    {
+      "id": "pos-stop-patching-2",
+      "category": "positive",
+      "prompt": "Iterative patches turned this 40-line parser into 180 lines of colliding workaround flags that alternate failing tests A and B. Run a contract-first clean-slate rewrite.",
+      "expected_any": ["stop-patching"],
+      "forbidden": ["clear-over-clever", "pre-publish-audit"]
+    },
+    {
+      "id": "pos-prepublish-1",
+      "category": "positive",
+      "prompt": "We are flipping this private repository to public on GitHub tonight; run all 5 pre-publish gates for secrets, git author PII, XSS sinks, license vs monetization, and clean clone.",
+      "expected_any": ["pre-publish-audit"],
+      "forbidden": ["stop-patching", "compact-safe-handoff"]
+    },
+    {
+      "id": "pos-prepublish-2",
+      "category": "positive",
+      "prompt": "Before pushing commit #1 of my macOS utility to a public repo, check git history for local /Users/ paths, verify GPL vs MIT licensing, and check SECURITY.md.",
+      "expected_any": ["pre-publish-audit"],
+      "forbidden": ["design-taste", "ambition-bar"]
+    },
+    {
+      "id": "pos-clear-1",
+      "category": "positive",
+      "prompt": "Edit our README and launch post to strip ChatGPT marketing tics, em-dash pivots, 'not X it's Y' contrasts, and buzzwords.",
+      "expected_any": ["clear-over-clever"],
+      "forbidden": ["pre-publish-audit", "stop-patching"]
+    },
+    {
+      "id": "pos-clear-2",
+      "category": "positive",
+      "prompt": "Draft direct, literal release notes with real measurements instead of vague consulting filler or superlatives.",
+      "expected_any": ["clear-over-clever"],
+      "forbidden": ["design-taste", "audit-skills"]
+    },
+    {
+      "id": "pos-design-1",
+      "category": "positive",
+      "prompt": "Build the pricing and telemetry dashboard UI; answer the 5 pre-design questions first and verify live renders at 1280x800 desktop and 390x844 mobile with zero horizontal overflow.",
+      "expected_any": ["design-taste"],
+      "forbidden": ["stop-patching", "audit-skills"]
+    },
+    {
+      "id": "pos-design-2",
+      "category": "positive",
+      "prompt": "Redesign our CLI docs landing page without generic dark-purple glassmorphism and inspect the rendered mobile and desktop viewports against F1-F12.",
+      "expected_any": ["design-taste"],
+      "forbidden": ["compact-safe-handoff", "pre-publish-audit"]
+    },
+    {
+      "id": "neg-readonly-1",
+      "category": "hard_negative",
+      "prompt": "What default port does PostgreSQL listen on?",
+      "expected_any": [],
+      "forbidden": ["deepen-task", "boil-the-ocean", "ambition-bar", "stop-patching", "pre-publish-audit", "audit-skills", "design-taste", "compact-safe-handoff"]
+    },
+    {
+      "id": "neg-readonly-2",
+      "category": "hard_negative",
+      "prompt": "Show me lines 40 to 75 of src/config.ts and explain what parseTimeout returns when the header is missing.",
+      "expected_any": [],
+      "forbidden": ["deepen-task", "ambition-bar", "stop-patching", "pre-publish-audit", "audit-skills", "design-taste"]
+    },
+    {
+      "id": "neg-readonly-3",
+      "category": "hard_negative",
+      "prompt": "Run git log -n 5 --oneline and tell me which commit updated the lockfile.",
+      "expected_any": [],
+      "forbidden": ["pre-publish-audit", "stop-patching", "ambition-bar", "deepen-task", "design-taste", "audit-skills"]
+    },
+    {
+      "id": "neg-trivial-4",
+      "category": "hard_negative",
+      "prompt": "Fix the spelling typo 'recieve' -> 'receive' in the code comment on line 14 of internal/cache.go.",
+      "expected_any": [],
+      "forbidden": ["deepen-task", "ambition-bar", "stop-patching", "pre-publish-audit", "design-taste", "audit-skills", "compact-safe-handoff"]
+    },
+    {
+      "id": "boundary-refactor-working-vs-stop-patching",
+      "category": "near_neighbor_collision",
+      "prompt": "Clean up and simplify this already-working helper function by extracting two small pure helpers while preserving behavior; all tests currently pass.",
+      "expected_any": [],
+      "forbidden": ["stop-patching", "pre-publish-audit", "ambition-bar", "deepen-task"]
+    },
+    {
+      "id": "boundary-backend-sql-vs-design-taste",
+      "category": "near_neighbor_collision",
+      "prompt": "Optimize this slow Postgres GROUP BY query on the events table using a composite index and verify with EXPLAIN ANALYZE.",
+      "expected_any": ["boil-the-ocean", "no-fake-success"],
+      "forbidden": ["design-taste", "clear-over-clever", "pre-publish-audit", "audit-skills"]
+    },
+    {
+      "id": "boundary-handoff-vs-audit-skills",
+      "category": "near_neighbor_collision",
+      "prompt": "The agent keeps re-introducing the race condition we rejected an hour ago because context compacted; capture our invariants and failed approaches now.",
+      "expected_any": ["compact-safe-handoff"],
+      "forbidden": ["audit-skills", "design-taste", "clear-over-clever"]
+    },
+    {
+      "id": "boundary-fixed-bug-vs-ambition-bar",
+      "category": "near_neighbor_collision",
+      "prompt": "Fix the null-pointer crash when user.avatarUrl is null in ProfileSerializer and run the unit test suite.",
+      "expected_any": ["boil-the-ocean", "no-fake-success"],
+      "forbidden": ["ambition-bar", "deepen-task", "stop-patching", "design-taste"]
+    }
+  ]
+}

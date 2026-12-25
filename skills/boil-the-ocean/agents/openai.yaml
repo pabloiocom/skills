@@ -1,0 +1,7 @@
+interface:
+  display_name: "Boil the Ocean"
+  short_description: "Ship complete, verified end-to-end fixes without workarounds"
+  default_prompt: "Use $boil-the-ocean to deliver the complete, tested solution end-to-end."
+
+policy:
+  allow_implicit_invocation: true

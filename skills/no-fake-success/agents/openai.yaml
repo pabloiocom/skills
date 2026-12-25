@@ -1,0 +1,7 @@
+interface:
+  display_name: "No Fake Success"
+  short_description: "Catch swallowed errors, mock fallbacks, and weakened tests"
+  default_prompt: "Use $no-fake-success to scan the git diff and verify failure sensitivity before reporting done."
+
+policy:
+  allow_implicit_invocation: true

@@ -1,6 +1,6 @@
 ---
 name: no-fake-success
-description: Prevents and detects "silent fake success" in AI-generated code and verification: swallowed exceptions, hardcoded mock fallbacks, weakened test assertions, unknown values coerced to zero, and unverified green claims. Trigger before finishing any implementation, when debugging mysterious "it says it works but does nothing" bugs, or when auditing AI-written PRs and tests.
+description: "Prevents and detects 'silent fake success' in AI-generated code and tests: swallowed exceptions, hardcoded mock fallbacks, weakened assertions, unknown values coerced to zero, and unverified green claims. Trigger when auditing diffs, PRs, or tests for false-green results, debugging silent zero-or-empty bugs, or verifying external I/O failure and fallback paths."
 ---
 
 # No Fake Success
@@ -22,7 +22,7 @@ Audit every diff for these six patterns before claiming a task is done:
 
 ## Automated Diff Scan
 
-Run the bundled script (`scripts/diff-scan.sh`, supporting `--staged` or `--base <ref>`) or execute the three checks directly against your modified files before reporting completion:
+Run `<skill-dir>/scripts/diff-scan.sh` (resolving `<skill-dir>` to the directory containing this `SKILL.md`; supports `--staged`, `--base <ref>`, and `--repo <path>`), or execute the three checks directly against your modified files before reporting completion:
 
 ```bash
 # 1. Empty or suspicious catch blocks (JS/TS/Python/Swift/Go)
@@ -35,7 +35,7 @@ git diff --unified=0 -- ':!*test*' ':!*spec*' ':!*mock*' | grep -iE '^\+.*(mock|
 git diff --unified=0 -- '*test*' '*spec*' | grep -E '(^\+.*(\.skip\(|xit\(|xdescribe\(|@pytest\.mark\.skip|t\.Skip\())|(^-.*(expect\(|assert|XCTAssert))'
 ```
 
-Inspect every hit. Legitimate uses (such as ignoring `ENOENT` on an optional cache file) must match the specific error code and explain why in a one-line comment.
+Inspect every hit. Legitimate uses (such as ignoring `ENOENT` on an optional cache file) must match the specific error code and document the reason inline on that line with `diff-scan: ok (<reason>)`.
 
 ## Hard Rules While Implementing
 
@@ -51,3 +51,9 @@ For every critical path you changed, verify both directions:
 1. **Run after the final edit.** Execute the actual build, test suite, and entry point *after* your last file change.
 2. **Confirm failure sensitivity.** Verify that breaking the core condition (bad input, missing auth, wrong status code) actually makes your check fail rather than silently passing.
 3. **Report raw evidence.** Cite the exact command run, exit code, and measured result (for example, `58 passed, 0 failed`, `HTTP/2 200`, or exact CLI output) instead of summarizing as "looks good."
+
+## Blind Cold-Context Verification (Multi-Turn or High-Risk Changes)
+
+An agent that spent 20 turns fighting a bug has rationalized its own shortcuts. On multi-file or multi-attempt fixes, delegate a read-only check to the `verifier` subagent (bundled in `agents/verifier.md` for Antigravity and Claude Code plugins) or spawn a fresh read-only subagent with only primary inputs:
+
+> "Read-only audit: do not edit files. Given goal `<1-sentence user goal>`, inspect `git diff HEAD`, run `<test command>` and `<skill-dir>/scripts/diff-scan.sh`, check for `S1-S6` fake-success patterns, and return `[P0-P3]` findings with `file:line` or `No findings.`"
